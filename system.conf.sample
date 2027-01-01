@@ -301,6 +301,22 @@ defaultzone=us
 #mulaw=1-10
 #deflaw=5
 #
+# Channel Alarms
+# ++++++++++++++
+# When CAS signalling is used, it is often the case that only the A bit
+# is checked, because there are only a limited number of valid states for
+# the ABCD bits, and not all possible combinations are legal. DAHDI
+# thus only checks certain bits by default, rather than actually validating
+# that all the bits are valid. Enabling this setting will validate the
+# bits are actually a valid combination, useful if you want the other end to
+# be able to put this channel in/out of alarm based on the ABCD bits received.
+# For example, if this system has 'fxoks' and the other end is configured
+# as 'cas' with idle bits '0111', then whenever the channels are not open,
+# they will be in red alarm on this system, and as soon as the channels are opened
+# and the ABCD bits set to something valid, the alarm will be cleared.
+# Valid for any fxo/fxs signalled channel as well as e&m (but not e&me1)
+#strictabcd=1-10
+#
 # Echo Cancellers
 # +++++++++++++++
 # DAHDI uses modular echo cancellers that are configured per channel. The echo

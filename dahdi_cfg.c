@@ -774,6 +774,30 @@ static int setlaw(char *keyword, char *args)
 	return 0;
 }
 
+static int strictabcd(char *keyword, char *args)
+{
+	int res;
+	int setting;
+	int x;
+	int chans[DAHDI_MAX_CHANNELS];
+
+	bzero(chans, sizeof(chans));
+	res = apply_channels(chans, args);
+	if (res <= 0)
+		return -1;
+	if (!strcasecmp(keyword, "strictabcd")) {
+		setting = 1;
+	} else {
+		fprintf(stderr, "Huh??? Don't know about '%s' strictabcd\n", keyword);
+		return -1;
+	}
+	for (x=0;x<DAHDI_MAX_CHANNELS;x++) {
+		if (chans[x])
+			cc[x].strictabcd = setting;
+	}
+	return 0;
+}
+
 static int setfiftysixkhdlc(char *keyword, char *args)
 {
 	int res;
@@ -1430,6 +1454,7 @@ static struct handler {
 	{ "alaw", setlaw },
 	{ "mulaw", setlaw },
 	{ "deflaw", setlaw },
+	{ "strictabcd", strictabcd },
 	{ "ctcss", ctcss },
 	{ "dcsrx", dcsrx },
 	{ "rxdcs", dcsrx },
